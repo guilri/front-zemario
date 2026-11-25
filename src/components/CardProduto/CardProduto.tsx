@@ -13,8 +13,8 @@ function CardProduto(props: CardProduto){
         <div className='card'>
             <img src={bannerfoto}/>     
                 <h1>{props.nome}</h1>
-                <h2>Descrição: {props.descricao}</h2>
-                <span>Preço: {props.preco} </span>
+                <h2>{props.descricao}</h2>
+                <span>Preço: R$ {props.preco} </span>
                 <BotaoFundoBranco texto='+ Adicionar'/>
         </div>
     )

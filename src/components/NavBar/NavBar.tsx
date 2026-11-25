@@ -6,7 +6,7 @@ import BotaoFundoBranco from '../Botões/BotaoFundoBranco/BotaoFundoBranco';
 function NavBar(){
     return (
         <div className='navbar'>
-            <img src={logo} className='Logo'></img>
+            <img src={logo} className='logo'></img>
             <div className='direita'>
                 <a>Cardapio</a>
                 <a className='aaa'><CiUser/> Entrar/Criar Conta</a>

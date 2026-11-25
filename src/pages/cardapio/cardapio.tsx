@@ -1,4 +1,4 @@
-import './cardapio.css'
+import './Cardapio.css'
 import NavBar from '../../components/NavBar/NavBar'
 import Footer from '../../components/Footer/Footer'
 import BarraInformativa from '../../components/BarraInformativa/BarraInformativa'
@@ -6,16 +6,35 @@ import CardProduto from '../../components/CardProduto/CardProduto'
 
 function Cardapio(){
 
-
+    const ListaProdutos = [
+        {id:1, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:2, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:3, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:4, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:5, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:6, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:7, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:8, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:9, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:10, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:11, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:12, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:13, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:14, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:15, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000},
+        {id:16, nome:'pastel de nada', descricao:'pastel que so tem nada', preco:1000}
+    ]
 
     
     return (
         <div>
             <NavBar/>
-            <BarraInformativa/>         
-            <CardProduto nome='Pastel de nada' descricao='so tem nada' preco={100}/>
-            
-            
+            <BarraInformativa/>
+            <div className='cards'>
+                {ListaProdutos.map((produto) => (
+                    <CardProduto key={produto.id} nome={produto.nome} descricao={produto.descricao} preco={produto.preco}/>
+                ))}
+            </div>                
             <Footer/>
         </div>
     )
