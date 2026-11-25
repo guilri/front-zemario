@@ -1,0 +1,42 @@
+.card{
+    background-color: rgb(221, 243, 224);
+    width: 200px;
+    height: 280px;
+    margin: 16px;
+    border-radius: 12px;
+    padding: 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+}
+.card button{
+    height: 32px;
+    padding: 4px 12px;
+    width: 100%;
+    margin-top: 6px;
+    cursor: pointer;
+}
+.card img{
+    width: 100%;
+    height: 120px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.card div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+.card h1{
+    margin: 0;
+    font-size: 16px;
+}
+.card h2{
+    margin: 0;
+    font-size: 13px;
+
+}

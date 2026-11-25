@@ -1,11 +1,11 @@
 import './index.css'
-import Teste from './pages/teste/teste'
+import Cardapio from './pages/cardapio/Cardapio'
 
 function App() {
 
   return (
     <div>
-      <Teste/>
+      <Cardapio/>
     </div>
   )
 }

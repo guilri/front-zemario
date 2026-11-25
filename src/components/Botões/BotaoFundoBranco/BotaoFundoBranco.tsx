@@ -6,7 +6,7 @@ interface BotaoFundoBranco{
 
 function BotaoFundoBranco(props: BotaoFundoBranco){
     return (
-    <button className='buttonBranco'>{props.texto}</button>     // lembrar de sempre colocar a classname diferente para cada botao, que por algum motivo se deixar igual ele escolhe so 1 estilo e usa so ele
+    <button className='buttonBranco'>{props.texto}</button>     // lembrar de sempre colocar a classname diferente para cada botao, que por algum motivo se deixar igual ele escolhe so 1 estilo e usa so 1
 )
 }
 export default BotaoFundoBranco

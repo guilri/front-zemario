@@ -1,0 +1,26 @@
+.barra-info {
+  margin: 20px 20px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.info-item strong {
+  display: block;
+  font-size: 15px;
+}
+
+.info-item small {
+  color: #666;
+  font-size: 13px;
+}
