@@ -1,0 +1,25 @@
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;  /* serve pra usa toda a pagina inteira*/
+    background-color: antiquewhite;
+    padding: 20px 16px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 100;       /*  Vai deixar ele sempre por cima dos outros elementos  */
+    gap: 30px;
+    border-right: 1px solid black;
+}               
+.nomes{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.nomes a{
+    border: 1px solid black;
+    border-radius: 5px;
+}

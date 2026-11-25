@@ -6,3 +6,10 @@
     padding: 24px 16px;
     margin: 0 auto;
 }
+.titulo{
+    flex-direction: column;
+    margin: 0 35px;
+}
+.titulo h1{
+    font-size: 25px;
+}
