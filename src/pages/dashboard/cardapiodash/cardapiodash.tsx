@@ -2,6 +2,7 @@ import './cardapiodash.css'
 import SideBar from '../../../components/SideBar/SideBar'
 import CardProdutoADM from '../../../components/CardProdutoADM/CardProdutoADM'
 import NavADM from '../../../components/NavADM/NavADM'
+import BotaoVerdeClaro from '../../../components/Botões/BotaoVerdeClaro/BotaoVerdeClaro'
 
 function Cardapiodash(){
 
@@ -31,6 +32,16 @@ function Cardapiodash(){
             <SideBar/>
             <div className='main'>
                 <NavADM/>
+                <div className='debaixoNav'>
+                    <div className='debaixoNAVtexto'>
+                        <h1>Cardápio</h1>
+                        <small>Gerenciamento de produtos e acesso as Categorias e SubCategorias.</small>
+                    </div>
+                    <div className='debaixoNAVbotoes'>
+                        <BotaoVerdeClaro texto='Acessar Categoria e SubCategoria'/>
+                        <BotaoVerdeClaro texto='+ ADICIONAR PRODUTO'/>
+                    </div>
+                </div>
                 <div className='cards'>
                     {ListaProdutos.map((produto) => (
                         <CardProdutoADM key={produto.id} nome={produto.nome} descricao={produto.descricao} preco={produto.preco} categoria={produto.categoria} subcategoria={produto.subcategoria}/>

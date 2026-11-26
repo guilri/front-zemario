@@ -9,7 +9,7 @@ function NavADM(){
                 <div className='icone'>
                     <FaRegUserCircle />
                 </div> 
-                <div>
+                <div className='textos'>
                     <h1>Mario Oliveira</h1>
                     <small>Adminstrador</small>
                 </div>
