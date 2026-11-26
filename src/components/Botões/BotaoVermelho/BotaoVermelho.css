@@ -1,0 +1,8 @@
+.buttonVermelho {
+  background: #a70202;
+  border: 1px solid #000000;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}

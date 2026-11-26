@@ -6,12 +6,11 @@ function Teste(){
     return (                                      // o texto depois da chamada do botao vem la das props do propio botao
         <div>
             <BotaoFundoBranco texto="Clique Aqui"/>     
-            <BotaoVerdeClaro texto="Receba"/>
             <BotaoFundoBranco texto="Siuuu"/>
             <BotaoVerdeClaro texto="Aaaaaaa"/>
             <BotaoFundoBranco texto="AUUUUUU"/>
             <FaTrash />
-            <FaTrash />                             
+            <FaTrash />                         
         </div>
     )
 } 

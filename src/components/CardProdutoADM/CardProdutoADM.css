@@ -1,0 +1,17 @@
+.cardADM{
+    background-color: blue;
+    width: 300px;
+    height: auto;
+    margin: 16px auto;
+    border-radius: 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.botao{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+}
