@@ -1,7 +1,7 @@
 import './BotaoVerdeClaro.css'
 
 interface BotaoVerdeClaro{
-    texto:string
+    texto:string;
 }
 
 function BotaoVerdeClaro(props: BotaoVerdeClaro){
