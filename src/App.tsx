@@ -1,15 +1,13 @@
+import { AuthProvider } from './contexts/AuthContext'
 import './index.css'
-import Cardapio from './pages/cardapio/cardapio'
-import Cardapiodash from './pages/dashboard/cardapiodash/cardapiodash'
-import Login from './pages/login/login'
-import Teste from './pages/teste/teste'
+import { AppRoutes } from './routes/AppRoutes'
 
 function App() {
 
   return (
-    <div>
-      <Cardapiodash/>
-    </div>
+    <AuthProvider>
+      <AppRoutes/>
+    </AuthProvider>
   )
 }
 
