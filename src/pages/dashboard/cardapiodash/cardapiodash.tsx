@@ -5,10 +5,12 @@ import NavADM from '../../../components/NavADM/NavADM'
 import BotaoVerdeClaro from '../../../components/Botões/BotaoVerdeClaro/BotaoVerdeClaro'
 import { useState, useEffect } from 'react'
 import { api } from '../../../services/api'
+import { useNavigate } from 'react-router-dom'
 
 
 function Cardapiodash(){
 
+    const navigate = useNavigate()
     const [produtos, setProdutos] = useState([])
 
     async function getProdutos() {
@@ -57,7 +59,7 @@ function Cardapiodash(){
                         <small>Gerenciamento de produtos e acesso as Categorias e SubCategorias.</small>
                     </div>
                     <div className='debaixoNAVbotoes'>
-                        <BotaoVerdeClaro texto='Acessar Categoria e SubCategoria'/>
+                        <BotaoVerdeClaro texto='Acessar Categoria e SubCategoria' onClick={()=>navigate("/app/categoriaesub")}/>
                         <BotaoVerdeClaro texto='+ ADICIONAR PRODUTO'/>
                     </div>
                 </div>

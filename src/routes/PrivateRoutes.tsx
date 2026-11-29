@@ -2,10 +2,7 @@ import { Route, Routes, Navigate } from "react-router-dom";
 import { ProtectedRoute } from "./ProtectedRoutes";
 
 import Cardapiodash from "../pages/dashboard/cardapiodash/cardapiodash";
-
 import Categoriaesub from "../pages/dashboard/categoriasubdash/categoriaesub";
-
-import Cardapio from "../pages/cardapio/cardapio";
 
 export function PrivateRoutes() {
     return (
@@ -13,7 +10,7 @@ export function PrivateRoutes() {
             <Route 
                 path="/cardapiodash"
                 element={
-                    <ProtectedRoute allowedRoles={["admin", "user"]}>
+                    <ProtectedRoute allowedRoles={["admin"]}>
                         <Cardapiodash />
                     </ProtectedRoute>
                 }
@@ -21,16 +18,8 @@ export function PrivateRoutes() {
             <Route 
                 path="/categoriaesub"
                 element={
-                    <ProtectedRoute allowedRoles={["admin", "user"]}>
+                    <ProtectedRoute allowedRoles={["admin"]}>
                         <Categoriaesub />
-                    </ProtectedRoute>
-                }
-            />
-            <Route 
-                path="/cardapio"
-                element={
-                    <ProtectedRoute allowedRoles={["admin", "user"]}>
-                        <Cardapio />
                     </ProtectedRoute>
                 }
             />

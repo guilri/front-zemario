@@ -7,7 +7,6 @@ function Footer(){
             <div className="direita">
                 <a>Precisa de ajuda? (11) 9999-9999</a>
                 <a>Privacidade</a>
-                <a>Administração</a>
             </div>
         </div>
     )

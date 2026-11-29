@@ -28,7 +28,6 @@ function CardProdutoADM(props: CardProdutoADM){
                     <BotaoVermelho texto='Excluir' onClick={props.onClickApagar}/>
                 </div>  
             </div>
-            
         </div>
     )
 }
