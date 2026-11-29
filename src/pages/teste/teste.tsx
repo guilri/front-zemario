@@ -10,7 +10,7 @@ function Teste(){
             <BotaoVerdeClaro texto="Aaaaaaa"/>
             <BotaoFundoBranco texto="AUUUUUU"/>
             <FaTrash />
-            <FaTrash />                         
+            <FaTrash />                       
         </div>
     )
 } 

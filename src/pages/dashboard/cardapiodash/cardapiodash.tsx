@@ -6,6 +6,7 @@ import BotaoVerdeClaro from '../../../components/Botões/BotaoVerdeClaro/BotaoVe
 import { useState, useEffect } from 'react'
 import { api } from '../../../services/api'
 import { useNavigate } from 'react-router-dom'
+import EditarProduto from '../../../components/Editar/EditarProduto/EditarProduto'
 
 
 function Cardapiodash(){
@@ -22,21 +23,19 @@ function Cardapiodash(){
         getProdutos()
     }, [])
 
-    async function updateProdutos(produto) {
-        const nome = prompt('Novo nome:', produto.nome)
-        const descricao = prompt('Nova descrição:', produto.descricao)
-        const preco = prompt('Novo preço:', produto.preco)
-        const status = prompt('Novo status:  Digite true para ativo e false para indisponivel', produto.status)
 
-        if (nome === null || descricao === null || preco === null || status === null) return
 
-        await api.put(`/produtos/${produto._id}`, {    // aqui usa a crase porque vai precisar passar um parametro, no caso o produto_id
-            nome,
-            descricao,
-            preco: Number(preco),
-            status,
-            subCategoria: produto.subCategoria?._id        // aqui tem a subcategoria com interrogacao porque ela nao vai ser editada, se deixar sem quando o produto for atualizado vai sumir com ela do registro do produto e ele vai ficar sem categoria
+    const [editarProduto, setEditarProduto] = useState<any>(null)       // vai guarda o produto selecionada para edicao
+
+    async function updateProdutos() {
+        await api.put(`/produtos/${editarProduto._id}`, {    // aqui usa a crase porque vai precisar passar um parametro, no caso o editarProduto_id
+            nome: editarProduto.nome,
+            descricao: editarProduto.descricao,
+            preco: Number(editarProduto.preco),                // vao armazena os dados do produto que sera editado
+            status: editarProduto.status,
+            subCategoria: editarProduto.subCategoria?._id        // aqui tem a subcategoria com interrogacao porque ela nao vai ser editada, se deixar sem quando o produto for atualizado vai sumir com ela do registro do produto e ele vai ficar sem categoria
         })
+        setEditarProduto(null)      //vai fecha a tela de edicao qnd termina
         getProdutos()  // vai aqui pra quando termina o update ja recarrega os produtos sozinho e atualizado na tela
     }
 
@@ -65,11 +64,14 @@ function Cardapiodash(){
                 </div>
                 <div className='cards'>
                     {produtos.map((produto) => (
-                        <CardProdutoADM key={produto._id} nome={produto.nome} descricao={produto.descricao} preco={produto.preco} status={produto.status} onClickEditar={()=>updateProdutos(produto)} onClickApagar={()=>deleteProdutos(produto)}/>
+                        <CardProdutoADM key={produto._id} nome={produto.nome} descricao={produto.descricao} preco={produto.preco} status={produto.status} onClickEditar={()=>setEditarProduto(produto)} onClickApagar={()=>deleteProdutos(produto)}/>
                 ))}
                 </div>
+                <EditarProduto abertoedicaoProduto={!!editarProduto} nome={editarProduto?.nome} descricao={editarProduto?.descricao} preco={editarProduto?.preco} status={editarProduto?.status} setNome={(valor)=> setEditarProduto({ ...editarProduto, nome:valor})} setDescricao={(valor)=> setEditarProduto({ ...editarProduto, descricao:valor})} setPreco={(valor)=> setEditarProduto({ ...editarProduto, preco:valor})} setStatus={(valor)=> setEditarProduto({ ...editarProduto, status:valor})} onClickSalvar={updateProdutos} onClickCancelar={()=> setEditarProduto(null)}/>
             </div>
-        </div>
-    )
+        </div>     // o !!editarProduto serve para 
+                   // o nome={editarProduto?.nome} vai servi pra enche os campos de input, e ele tem o ? porque o react le a linha mesmo qnd a pagina de edicao ta fechada soq quando ela ta fechada o editarproduto é null  ai a tela fica branca e para de pega, a ? vai servi pra nao da erro
+                   // o ...editarProduto serve pra faze uma copia das propiedades antigas do produto e nao perde elas, por exemplo se tiver editando so a descricao se deixa sem os 3 pontinhos o produto vai fica so com a descricao e o resto nome, preco vao se perde
+    ) 
 }
 export default Cardapiodash
