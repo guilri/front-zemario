@@ -7,6 +7,7 @@ import { api } from '../../../services/api'
 import { useNavigate } from 'react-router-dom'
 import AdicionarCategoriaeSub from '../../../components/Adicionar/AdicionarCategoriaeSub/AdicionarCategoriaeSub'
 import EditarCategoriaeSub from '../../../components/Editar/EditarCategoriaeSub/EditarCategoriaeSub'
+import CardCategoriaeSub from '../../../components/CardCategoriaeSub/CardCategoriaeSub'
 
 
 
@@ -122,7 +123,38 @@ function Categoriaesub(){
 
     return(
         <div>
+            <div>
+                <SideBar />
+            </div>
+            <div className='main'>
+                <NavADM/>
+                <div className='debaixoNav'/>
+                    <div className='debaixoNAVtexto'>
+                        <h1>Categorias e SubCategoria</h1>
+                        <small>Gerenciamento das categorias e subcategorias</small>
+                    </div>
+                    <div className='debaixoNavbotoes'>
+                        <BotaoVerdeClaro texto='Voltar para Cardapio' onClick={() => navigate("/app/cardapiodash")}/>
+                        <BotaoVerdeClaro texto='+ ADICIONAR CATEGORIA' onClick={abrirCriacaoCategoria}/>
+                        <BotaoVerdeClaro texto='+ ADICIONAR SUBCATEGORIA' onClick={abrirCriacaoSubCategoria}/>
+                    </div>
+                <div/>
+                <div className='CategoriaeSub'>
+                    <h2>Categorias :</h2>
+                    <div className='cards'>
+                        {categorias.map((categoria:any) => (
+                            <CardCategoriaeSub key={categoria._id} nome={categoria.nome} codigo={categoria.codigo} descricao={categoria.descricao} status={categoria.status} onClickEditar={() => setEditarCategoria(categoria)}/>                           
+                        ))}
+                    </div>
 
+                    <h2>SubCategorias :</h2>
+                    <div className='cards'>
+                        {subCategorias.map((subCategoria:any) =>(
+                            <CardCategoriaeSub key={subCategoria._id} nome={subCategoria.nome} codigo={subCategoria.codigo} descricao={subCategoria.descricao} categoria={subCategoria?.nome} status={subCategoria.status} onClickEditar={() => setEditarSubCategoria(subCategoria)} onClickApagar={() => deleteSubCategoria(subCategoria)}/>
+                        ))}
+                    </div>
+                </div>
+            </div>
         </div>
     )
 }
