@@ -10,7 +10,7 @@ interface EditarProduto{
     status:boolean;
     setNome: (valor: string) => void
     setDescricao: (valor: string) => void
-    setPreco: (valor: number) => void
+    setPreco: (valor: string) => void
     setStatus: (valor: boolean) => void
     onClickSalvar: () => void
     onClickCancelar: () => void
@@ -38,7 +38,7 @@ function EditarProduto(props: EditarProduto){
                 <label>Descrição:</label>
                 <input type='text' value={props.descricao} onChange={(e) => props.setDescricao(e.target.value)}/>
                 <label>Preço: R$ </label>
-                <input type='text' value={props.preco} onChange={(e) => props.setPreco(Number(e.target.value))}/>
+                <input type='text' value={props.preco} onChange={(e) => props.setPreco(e.target.value)}/>
                 <label>status:</label>
                 <select value={String(props.status)} onChange={(e) => mudarStatus(e.target.value)}>
                     <option value='true'>ATIVO</option>
