@@ -2,53 +2,51 @@ import './EditarProduto.css'
 import BotaoVerdeEscuro from '../../Botões/BotaoVerdeEscuro/BotaoVerdeEscuro';
 import BotaoVermelho from '../../Botões/BotaoVermelho/BotaoVermelho';
 
-interface EditarProduto{
-    abertoedicaoProduto: boolean
-    nome:string;
-    descricao:string;
-    preco:number;
-    status:boolean;
-    setNome: (valor: string) => void
-    setDescricao: (valor: string) => void
-    setPreco: (valor: string) => void
-    setStatus: (valor: boolean) => void
-    onClickSalvar: () => void
+interface EditarProduto {
+    produto: any
+    onClickSalvar: (produtoAtualizado: any) => void
     onClickCancelar: () => void
 }
 
+function EditarProduto(props: EditarProduto) {
+    if (!props.produto) return null
 
-function EditarProduto(props: EditarProduto){
-    if (!props.abertoedicaoProduto) return null
+    function salvar(e: any) {
+        e.preventDefault()
+        const formData = new FormData(e.target)
 
-    function mudarStatus(statusSelecionado: string){      // serve pra pegar a string la do select e transformar em boolean denovo,pq foi transformado em texto pra usar no select
-        if (statusSelecionado === 'true'){
-            props.setStatus(true)
-        } else {
-            props.setStatus(false)
-        }
+        props.onClickSalvar({
+            _id: props.produto._id,
+            nome: formData.get('nome'),
+            descricao: formData.get('nome'),
+            preco: Number(String(formData.get('preco')).replace(',','.')),
+            status: formData.get('status') === 'true',
+            subCategoria: props.produto.subCategoria?._id
+        })
     }
 
-
-    return(            // na parte de status tem o string la antes do props para transformar o bolean em texto para usar no select e saber qual que é pra deixa marcada quando abri ele
+    return (
         <div className='telaedicao'>
-            <div className='inputs'>
+            <form className='inputs' onSubmit={salvar}>
                 <h1>Editar Produto</h1>
                 <label>Nome:</label>
-                <input type='text' value={props.nome} onChange={(e) => props.setNome(e.target.value)}/>
+                <input type='text' name='nome' defaultValue={props.produto.nome} required />
                 <label>Descrição:</label>
-                <input type='text' value={props.descricao} onChange={(e) => props.setDescricao(e.target.value)}/>
-                <label>Preço: R$ </label>
-                <input type='text' value={props.preco} onChange={(e) => props.setPreco(e.target.value)}/>
-                <label>status:</label>
-                <select value={String(props.status)} onChange={(e) => mudarStatus(e.target.value)}>
+                <input type='text' name='descricao' defaultValue={props.produto.descricao} required />
+                <label>Preço:</label>
+                <input type='text' name='preco' defaultValue={props.produto.preco} required />
+
+                <label>Status:</label>
+                <select name='status' defaultValue={String(props.produto.status)}>
                     <option value='true'>ATIVO</option>
                     <option value='false'>INDISPONIVEL</option>
                 </select>
-            </div>
-            <div className='botoes'>
-                <BotaoVerdeEscuro texto='Salvar' onClick={props.onClickSalvar}/>
-                <BotaoVermelho texto='Cancelar' onClick={props.onClickCancelar}/>
-            </div>
+
+                <div className='botoes'>
+                    <BotaoVerdeEscuro texto='Salvar' type='submit' />
+                    <BotaoVermelho texto='Cancelar' type='button' onClick={props.onClickCancelar} />
+                </div>
+            </form>
         </div>
     )
 }

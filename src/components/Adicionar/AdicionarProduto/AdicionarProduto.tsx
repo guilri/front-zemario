@@ -2,63 +2,61 @@ import './AdicionarProduto.css'
 import BotaoVerdeEscuro from '../../Botões/BotaoVerdeEscuro/BotaoVerdeEscuro';
 import BotaoVermelho from '../../Botões/BotaoVermelho/BotaoVermelho';
 
+
 interface AdicionarProduto{
     abertocriacaoProduto: boolean
-    nome:string;
-    descricao:string;
-    preco:number;
-    status:boolean;
-    subCategoria: string
     listaSubCategoria: any[]
-    setNome: (valor: string) => void
-    setDescricao: (valor: string) => void
-    setPreco: (valor: string) => void
-    setStatus: (valor: boolean) => void
-    setSubCategoria: (valor: string) => void
-    onClickSalvar: () => void
+    onClickSalvar: (produto: any) => void
     onClickCancelar: () => void
-}
-
+} 
 
 function AdicionarProduto(props: AdicionarProduto){
-    if (!props.abertocriacaoProduto) return null       
+    if(!props.abertocriacaoProduto) return null
 
-    function mudarStatus(statusSelecionado: string){      // serve pra pegar a string la do select e transformar em boolean denovo,pq foi transformado em texto pra usar no select
-        if (statusSelecionado === 'true'){
-            props.setStatus(true)
-        } else {
-            props.setStatus(false)
-        }
+    function salvar(e: any){
+        e.preventDefaul()
+        const formData = new FormData(e.target)
+
+        props.onClickSalvar({
+            nome: formData.get('nome'),
+            descricao: formData.get('descricao'),
+            preco: Number(String(formData.get('preco')).replace(',','.')),
+            subCategoria: formData.get('subCategoria'),
+            status: formData.get('status') === 'true'
+        })
     }
 
 
-    return(            // na parte de status tem o string la antes do props para transformar o bolean em texto para usar no select e saber qual que é pra deixa marcada quando abri ele
+    return (
         <div className='telaedicao'>
-            <div className='inputs'>
+            <form className='inputs' onSubmit={salvar}>   
                 <h1>Adicionar Produto</h1>
                 <label>Nome:</label>
-                <input type='text' value={props.nome} onChange={(e) => props.setNome(e.target.value)}/>
+                <input type='text' name='nome' required/>
                 <label>Descrição:</label>
-                <input type='text' value={props.descricao} onChange={(e) => props.setDescricao(e.target.value)}/>
-                <label>Preço: R$ </label>
-                <input type='text' value={props.preco} onChange={(e) => props.setPreco(e.target.value)}/>
+                <input type='text' name='descricao' required/>
+                <label>Preco:</label>
+                <input type='text' name='preco' required/>
+
                 <label>SubCategoria:</label>
-                <select value={props.subCategoria} onChange={(e) => props.setSubCategoria(e.target.value)}>
-                    <option value="">Selecione uma SubCategoria</option>
+                <select name='subCategoria' required>
+                    <option value=''>Selecione uma SubCategoria</option>
                     {props.listaSubCategoria.map((sub: any) => (
                         <option key={sub._id} value={sub._id}>{sub.nome}</option>
                     ))}
                 </select>
-                <label>status:</label>
-                <select value={String(props.status)} onChange={(e) => mudarStatus(e.target.value)}>
+
+                <label>Status:</label>
+                <select name='status' defaultValue='true'>
                     <option value='true'>ATIVO</option>
                     <option value='false'>INDISPONIVEL</option>
                 </select>
-            </div>
-            <div className='botoes'>
-                <BotaoVerdeEscuro texto='Salvar' onClick={props.onClickSalvar}/>
-                <BotaoVermelho texto='Cancelar' onClick={props.onClickCancelar}/>
-            </div>
+
+                <div className='botoes'>
+                    <BotaoVerdeEscuro texto='Salvar' type='submit' />
+                    <BotaoVermelho texto='Cancelar' type='button' onClick={props.onClickCancelar} />
+                </div>
+            </form>
         </div>
     )
 }
