@@ -18,7 +18,7 @@ function EditarProduto(props: EditarProduto) {
         props.onClickSalvar({
             _id: props.produto._id,
             nome: formData.get('nome'),
-            descricao: formData.get('nome'),
+            descricao: formData.get('descricao'),
             preco: Number(String(formData.get('preco')).replace(',','.')),
             status: formData.get('status') === 'true',
             subCategoria: props.produto.subCategoria?._id

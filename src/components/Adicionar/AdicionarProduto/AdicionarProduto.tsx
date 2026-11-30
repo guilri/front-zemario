@@ -14,7 +14,7 @@ function AdicionarProduto(props: AdicionarProduto){
     if(!props.abertocriacaoProduto) return null
 
     function salvar(e: any){
-        e.preventDefaul()
+        e.preventDefault()
         const formData = new FormData(e.target)
 
         props.onClickSalvar({
