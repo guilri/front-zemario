@@ -74,7 +74,7 @@ function Cardapiodash(){
                 </div>
                 <div className='cards'>
                     {produtos.map((produto) => (
-                        <CardProdutoADM key={produto._id} nome={produto.nome} descricao={produto.descricao} preco={produto.preco} status={produto.status} onClickEditar={()=>setEditarProduto(produto)} onClickApagar={()=>deleteProdutos(produto)}/>
+                        <CardProdutoADM key={produto._id} nome={produto.nome} imagem={produto.imagem} descricao={produto.descricao} preco={produto.preco} status={produto.status} onClickEditar={()=>setEditarProduto(produto)} onClickApagar={()=>deleteProdutos(produto)}/>
                 ))}
                 </div>
                 <AdicionarProduto abertocriacaoProduto={abrirCriacao}  listaSubCategoria={subCategorias}  onClickSalvar={createProduto}  onClickCancelar={() => setAbrirCriacao(false)}/>

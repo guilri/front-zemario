@@ -29,7 +29,7 @@ function Cardapio(){
             </div>
             <div className='cards'>
                 {produtos.map((produto) => (
-                    <CardProduto key={produto.id} nome={produto.nome} descricao={produto.descricao} preco={produto.preco} status={produto.status}/>
+                    <CardProduto key={produto.id} nome={produto.nome} descricao={produto.descricao} preco={produto.preco} status={produto.status} imagem={produto.imagem}/>
                 ))}
             </div>                
             <Footer/>

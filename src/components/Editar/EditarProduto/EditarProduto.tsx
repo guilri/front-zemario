@@ -21,7 +21,8 @@ function EditarProduto(props: EditarProduto) {
             descricao: formData.get('descricao'),
             preco: Number(String(formData.get('preco')).replace(',','.')),
             status: formData.get('status') === 'true',
-            subCategoria: props.produto.subCategoria?._id
+            subCategoria: props.produto.subCategoria?._id,
+            imagem: formData.get('imagem')
         })
     }
 
@@ -35,6 +36,8 @@ function EditarProduto(props: EditarProduto) {
                 <input type='text' name='descricao' defaultValue={props.produto.descricao} required />
                 <label>Preço:</label>
                 <input type='text' name='preco' defaultValue={props.produto.preco} required />
+                <label>Url da imagem:</label>
+                <input type='text' name='imagem' defaultValue={props.produto.imagem} required/>
 
                 <label>Status:</label>
                 <select name='status' defaultValue={String(props.produto.status)}>

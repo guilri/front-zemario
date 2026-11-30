@@ -7,6 +7,7 @@ interface CardProdutoADM{
     descricao:string;
     preco:number;
     status:boolean;
+    imagem:string;
     onClickEditar?: () => void;    // aqui ele vai repetido igual no componente do botao pra funciona, e ele se chama onClickEditar porque tem 2 botoes com o onClick aq e se deixar os dois pegando o mesmo props ele vai bugar e se eu clickar no botao de apagar ele vai la e edita por exemplo
     onClickApagar?: () => void;
 }
@@ -16,6 +17,9 @@ interface CardProdutoADM{
 function CardProdutoADM(props: CardProdutoADM){
     return(
         <div className='cardADM'>
+            <div className='imagem'>
+                <img src={props.imagem}/>
+            </div>         
             <h3>Nome: {props.nome}</h3>
             <h3>Descrição: {props.descricao}</h3>
             <h3>Preço: R$ {props.preco}</h3>

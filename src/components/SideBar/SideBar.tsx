@@ -1,10 +1,13 @@
 import './SideBar.css'
 import logo from '../../assets/logo.png'
+import { useNavigate } from 'react-router-dom'
 
 function SideBar(){
+    const navigate = useNavigate()
+
     return(
         <div className='sidebar'>          
-            <img src={logo}/>          
+            <img src={logo} onClick={() => navigate("/")}/>          
             <div className='nomes'>
                 <a>DashBoard</a>
                 <a>Cardápio</a>
