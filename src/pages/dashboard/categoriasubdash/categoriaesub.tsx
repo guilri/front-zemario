@@ -5,8 +5,10 @@ import BotaoVerdeClaro from '../../../components/Botões/BotaoVerdeClaro/BotaoVe
 import { useState, useEffect } from 'react'
 import { api } from '../../../services/api'
 import { useNavigate } from 'react-router-dom'
-import AdicionarCategoriaeSub from '../../../components/Adicionar/AdicionarCategoriaeSub/AdicionarCategoriaeSub'
-import EditarCategoriaeSub from '../../../components/Editar/EditarCategoriaeSub/EditarCategoriaeSub'
+import AdicionarCategoria from '../../../components/Adicionar/AdicionarCategoria/AdicionarCategoria'
+import AdicionarSubCategoria from '../../../components/Adicionar/AdicionarSubCategoria/AdicionarSubCategoria'
+import EditarCategoria from '../../../components/Editar/EditarCategoria/EditarCategoria'
+import EditarSubCategoria from '../../../components/Editar/EditarSubCategoria/EditarSubCategoria'
 import CardCategoriaeSub from '../../../components/CardCategoriaeSub/CardCategoriaeSub'
 
 
@@ -32,36 +34,18 @@ function Categoriaesub(){
     }, [])
 
 
-    const [novaCategoria, setNovaCategoria] = useState<any>(null)
+
+    const [abrirCriacaoCategoria, setAbrirCriacaoCategoria] = useState(false)
     const [editarCategoria, setEditarCategoria] = useState<any>(null)
 
-    function abrirCriacaoCategoria() {
-        setNovaCategoria({
-            nome: '',
-            descricao: '',
-            codigo: '',
-            status: true
-        })
-    }
-
-    async function createCategoria() {
-        await api.post('/categoria',{
-            nome: novaCategoria.nome,
-            descricao: novaCategoria.descricao,
-            codigo: novaCategoria.codigo,
-            status: novaCategoria.status
-        })
-        setNovaCategoria(null)
+    async function createCategoria(novaCategoria: any) {
+        await api.post('/categoria', novaCategoria)
+        setAbrirCriacaoCategoria(false)
         getCategorias()
     }
 
-    async function updateCategoria() {
-        await api.put(`/categoria/${editarCategoria._id}`, {
-            nome: editarCategoria.nome,
-            descricao: editarCategoria.descricao,
-            codigo: editarCategoria.codigo,
-            status: editarCategoria.status
-        })
+    async function updateCategoria(categoriaEditada: any) {
+        await api.put(`/categoria/${editarCategoria._id}`, categoriaEditada)
         setEditarCategoria(null)
         getCategorias()
     }
@@ -75,39 +59,17 @@ function Categoriaesub(){
 
 
 
-    const [novaSubCategoria, setNovaSubCategoria] = useState<any>(null)
+    const [abrirCriacaoSubCategoria, setAbrirCriacaoSubCategoria] = useState(false)
     const [editarSubCategoria, setEditarSubCategoria] = useState<any>(null)
 
-    function abrirCriacaoSubCategoria() {
-        setNovaSubCategoria({
-            nome: '',
-            descricao: '',
-            codigo: '',
-            categoria: '',
-            status: true
-        })
-    }
-
-    async function createSubCategoria() {
-        await api.post('/subCategoria', {
-            nome: novaSubCategoria.nome,
-            descricao: novaSubCategoria.descricao,
-            codigo: novaSubCategoria.codigo,
-            categoria: novaSubCategoria.categoria,
-            status: novaSubCategoria.status
-        })
-        setNovaSubCategoria(null)
+    async function createSubCategoria(novaSubCategoria: any) {
+        await api.post('/subCategoria', novaSubCategoria)
+        setAbrirCriacaoSubCategoria(false)
         getSubCategorias()
     }
 
-    async function updateSubCategoria() {
-        await api.put(`/subCategoria/${editarSubCategoria._id}`, {
-            nome: editarSubCategoria.nome,
-            descricao: editarSubCategoria.descricao,
-            codigo: editarSubCategoria.codigo,
-            categoria: editarSubCategoria.categoria?._id,
-            status: editarSubCategoria.status
-        })
+    async function updateSubCategoria(subCategoriaEditada: any) {
+        await api.put(`/subCategoria/${editarSubCategoria._id}`, subCategoriaEditada)
         setEditarSubCategoria(null)
         getSubCategorias()
     }
@@ -135,8 +97,8 @@ function Categoriaesub(){
                     </div>
                     <div className='debaixoNAVbotoes'>
                         <BotaoVerdeClaro texto='Voltar para Cardapio' onClick={() => navigate("/app/cardapiodash")}/>
-                        <BotaoVerdeClaro texto='+ ADICIONAR CATEGORIA' onClick={abrirCriacaoCategoria}/>
-                        <BotaoVerdeClaro texto='+ ADICIONAR SUBCATEGORIA' onClick={abrirCriacaoSubCategoria}/>
+                        <BotaoVerdeClaro texto='+ ADICIONAR CATEGORIA' onClick={() => setAbrirCriacaoCategoria(true)}/>
+                        <BotaoVerdeClaro texto='+ ADICIONAR SUBCATEGORIA' onClick={() => setAbrirCriacaoSubCategoria(true)}/>
                     </div>
                 </div>
                 <div className='CategoriaeSub'>
@@ -154,13 +116,10 @@ function Categoriaesub(){
                         ))}
                     </div>
                 </div>
-                <AdicionarCategoriaeSub adicionaraberto={!!novaCategoria} titulo='Adicionar Categoria' nome={novaCategoria?.nome} descricao={novaCategoria?.descricao} codigo={novaCategoria?.codigo} status={novaCategoria?.status} setNome={(valor) => setNovaCategoria({ ...novaCategoria, nome: valor})} setDescricao={(valor) => setNovaCategoria({ ...novaCategoria, descricao: valor})} setCodigo={(valor) => setNovaCategoria({ ...novaCategoria, codigo: valor})} setStatus={(valor) => setNovaCategoria({ ...novaCategoria, status: valor})} onClickSalvar={createCategoria} onClickCancelar={()=> setNovaCategoria(null)}/>
-
-                <AdicionarCategoriaeSub adicionaraberto={!!novaSubCategoria} titulo='Adicionar SubCategoria' nome={novaSubCategoria?.nome} descricao={novaSubCategoria?.descricao} codigo={novaSubCategoria?.codigo} status={novaSubCategoria?.status} categoria={novaSubCategoria?.categoria} listaCategorias={categorias} setNome={(valor) => setNovaSubCategoria({ ...novaSubCategoria, nome: valor})} setDescricao={(valor) => setNovaSubCategoria({ ...novaSubCategoria, descricao: valor})} setCodigo={(valor) => setNovaSubCategoria({ ...novaSubCategoria, codigo: valor})} setStatus={(valor) => setNovaSubCategoria({ ...novaSubCategoria, status: valor})} setCategoria={(valor) => setNovaSubCategoria({ ...novaSubCategoria, categoria: valor})} onClickSalvar={createSubCategoria} onClickCancelar={()=> setNovaSubCategoria(null)}/>
-
-                <EditarCategoriaeSub editaraberto={!!editarCategoria} titulo='Editar Categoria' nome={editarCategoria?.nome} descricao={editarCategoria?.descricao} codigo={editarCategoria?.codigo} status={editarCategoria?.status} setNome={(valor)=> setEditarCategoria({ ...editarCategoria, nome: valor})} setDescricao={(valor)=> setEditarCategoria({ ...editarCategoria, descricao: valor})} setCodigo={(valor)=> setEditarCategoria({ ...editarCategoria, codigo: valor})} setStatus={(valor)=> setEditarCategoria({ ...editarCategoria, status: valor})} onClickSalvar={updateCategoria} onClickCancelar={()=> setEditarCategoria(null)}/>
-
-                <EditarCategoriaeSub editaraberto={!!editarSubCategoria} titulo='Editar SubCategoria' nome={editarSubCategoria?.nome} descricao={editarSubCategoria?.descricao} codigo={editarSubCategoria?.codigo} status={editarSubCategoria?.status} setNome={(valor)=> setEditarSubCategoria({ ...editarSubCategoria, nome: valor})} setDescricao={(valor)=> setEditarSubCategoria({ ...editarSubCategoria, descricao: valor})} setCodigo={(valor)=> setEditarSubCategoria({ ...editarSubCategoria, codigo: valor})} setStatus={(valor)=> setEditarSubCategoria({ ...editarSubCategoria, status: valor})} onClickSalvar={updateSubCategoria} onClickCancelar={()=> setEditarSubCategoria(null)}/>
+                <AdicionarCategoria abertocriacaoCategoria={abrirCriacaoCategoria}  onClickSalvar={createCategoria}  onClickCancelar={() => setAbrirCriacaoCategoria(false)} />
+                <AdicionarSubCategoria abertocriacaoSubCategoria={abrirCriacaoSubCategoria}  listaCategorias={categorias}  onClickSalvar={createSubCategoria}  onClickCancelar={() => setAbrirCriacaoSubCategoria(false)} />
+                <EditarCategoria categoria={editarCategoria}  onClickSalvar={updateCategoria}  onClickCancelar={() => setEditarCategoria(null)} />
+                <EditarSubCategoria subCategoria={editarSubCategoria}  onClickSalvar={updateSubCategoria}  onClickCancelar={() => setEditarSubCategoria(null)} />
             </div>
         </div>
     )
