@@ -3,25 +3,32 @@
     top: 0;
     left: 0;
     width: 240px;
-    height: 100vh;  /* serve pra usa toda a pagina inteira*/
+    height: 100vh;
     background-color: antiquewhite;
     padding: 20px 16px;
     flex-direction: column;
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    z-index: 100;       /*  Vai deixar ele sempre por cima dos outros elementos  */
-    gap: 30px;
-    border-right: 1px solid black;
+    z-index: 100;
+    gap: 32px;
+    border-right: 1px solid #00000014;
 }               
 .nomes{
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
 }
 .nomes a{
-    border: 1px solid black;
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: 1px solid rgba(20, 19, 19, 0.6);
     border-radius: 5px;
+    cursor: pointer;
 }
 .sidebar img{
     cursor: pointer;

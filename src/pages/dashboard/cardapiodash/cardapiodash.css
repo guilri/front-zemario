@@ -5,4 +5,12 @@
     display: flex;
     justify-content: space-between;
     padding: 10px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.debaixoNavbotoes{
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }

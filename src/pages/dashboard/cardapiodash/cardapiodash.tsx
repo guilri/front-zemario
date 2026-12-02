@@ -13,8 +13,8 @@ import AdicionarProduto from '../../../components/Adicionar/AdicionarProduto/Adi
 function Cardapiodash(){
 
     const navigate = useNavigate()
-    const [produtos, setProdutos] = useState([])
-    const [subCategorias, setSubCategorias] = useState([])
+    const [produtos, setProdutos] = useState<any[]>([])
+    const [subCategorias, setSubCategorias] = useState<any[]>([])
 
     async function getProdutos() {
         const produtosdaApi = await api.get('/produtos')
@@ -50,7 +50,7 @@ function Cardapiodash(){
     }
 
     async function deleteProdutos(produto: any) {      // o confirm aqui debaixo serve pro navegador pedir a confirmacao e nao apagar direto o produto
-        const confirmarapagar = confirm(`tem certeza que deseja excluir o produto "${produto.nome}"? Se quiser apenas torna-lo indisponivel edite o mesmo`)  // aq usa a crase para poder misturar as o texto normal com variaveis como o nome do produto por exemplo, mas se for so texto da pra usar so as aspas duplas normais
+        const confirmarapagar = confirm(`tem certeza que deseja excluir o produto "${produto.nome}"? Se quiser apenas torna-lo indisponivel edite o mesmo`)  // aq usa a crase para poder misturar as o texto normal com variaveis, mas se for so texto da pra usar so as aspas duplas normais
         if (!confirmarapagar) return     // a ! serve para a negacao, ou seja se a reposta for negativa ela retorna é nada com o return
         await api.delete(`/produtos/${produto._id}`)
         getProdutos()
@@ -63,18 +63,18 @@ function Cardapiodash(){
             <div className='main'>
                 <NavADM/>
                 <div className='debaixoNav'>
-                    <div className='debaixoNAVtexto'>
+                    <div className='debaixoNavtexto'>
                         <h1>Cardápio</h1>
                         <small>Gerenciamento de produtos e acesso as Categorias e SubCategorias.</small>
                     </div>
-                    <div className='debaixoNAVbotoes'>
+                    <div className='debaixoNavbotoes'>
                         <BotaoVerdeClaro texto='Acessar Categoria e SubCategoria' onClick={()=>navigate("/app/categoriaesub")}/>
                         <BotaoVerdeClaro texto='+ ADICIONAR PRODUTO' onClick={() => setAbrirCriacao(true)}/>
                     </div>
                 </div>
                 <div className='cards'>
                     {produtos.map((produto) => (
-                        <CardProdutoADM key={produto._id} nome={produto.nome} imagem={produto.imagem} descricao={produto.descricao} preco={produto.preco} status={produto.status} onClickEditar={()=>setEditarProduto(produto)} onClickApagar={()=>deleteProdutos(produto)}/>
+                        <CardProdutoADM key={produto._id} nome={produto.nome} imagem={produto.imagem} descricao={produto.descricao} ingredientes={produto.ingredientes} preco={produto.preco} subCategoria={produto.subCategoria?.nome} status={produto.status} onClickEditar={()=>setEditarProduto(produto)} onClickApagar={()=>deleteProdutos(produto)}/>
                 ))}
                 </div>
                 <AdicionarProduto abertocriacaoProduto={abrirCriacao}  listaSubCategoria={subCategorias}  onClickSalvar={createProduto}  onClickCancelar={() => setAbrirCriacao(false)}/>

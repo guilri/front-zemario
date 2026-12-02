@@ -1,6 +1,15 @@
 .footer{
     display: flex;
     justify-content: space-between;
+    align-items: center;
     background-color: rgb(248, 242, 235);
-    padding: 10px;
+    padding: 10px 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer a,
+.direita{
+    margin: 0;
+    padding: 0;
 }

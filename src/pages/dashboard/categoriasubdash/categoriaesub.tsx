@@ -16,8 +16,8 @@ import CardCategoriaeSub from '../../../components/CardCategoriaeSub/CardCategor
 function Categoriaesub(){
 
     const navigate = useNavigate()
-    const[categorias, setCategorias] = useState([])
-    const[subCategorias, setSubCategorias] = useState([])
+    const[categorias, setCategorias] = useState<any[]>([])
+    const[subCategorias, setSubCategorias] = useState<any[]>([])
 
     async function getCategorias() {
         const categoriasDaApi = await api.get('/categoria')
@@ -91,11 +91,11 @@ function Categoriaesub(){
             <div className='main'>
                 <NavADM/>
                 <div className='debaixoNav'>
-                    <div className='debaixoNAVtexto'>
+                    <div className='debaixoNavtexto'>
                         <h1>Categorias e SubCategoria</h1>
                         <small>Gerenciamento das categorias e subcategorias</small>
                     </div>
-                    <div className='debaixoNAVbotoes'>
+                    <div className='debaixoNavbotoes'>
                         <BotaoVerdeClaro texto='Voltar para Cardapio' onClick={() => navigate("/app/cardapiodash")}/>
                         <BotaoVerdeClaro texto='+ ADICIONAR CATEGORIA' onClick={() => setAbrirCriacaoCategoria(true)}/>
                         <BotaoVerdeClaro texto='+ ADICIONAR SUBCATEGORIA' onClick={() => setAbrirCriacaoSubCategoria(true)}/>

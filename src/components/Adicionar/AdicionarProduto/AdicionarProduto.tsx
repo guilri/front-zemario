@@ -23,7 +23,8 @@ function AdicionarProduto(props: AdicionarProduto){
             preco: Number(String(formData.get('preco')).replace(',','.')),
             subCategoria: formData.get('subCategoria'),
             status: formData.get('status') === 'true',
-            imagem: formData.get('imagem')
+            imagem: formData.get('imagem'),
+            ingredientes: formData.get('ingredientes'),
         })
     }
 
@@ -38,6 +39,8 @@ function AdicionarProduto(props: AdicionarProduto){
                 <input type='text' name='descricao' required/>
                 <label>Preco:</label>
                 <input type='text' name='preco' required/>
+                <label>Ingredientes:</label>
+                <input type='text' name='ingredientes' required/>
                 <label>Url da imagem:</label>
                 <input type='text' name='imagem' required/>
 

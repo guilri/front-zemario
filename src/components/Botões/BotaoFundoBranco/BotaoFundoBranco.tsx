@@ -2,7 +2,7 @@ import './BotaoFundoBranco.css'
 
 interface BotaoFundoBranco{
     texto: string    // da pra deixar sem a interface que vai funcionar tambem o props, mas assim é o jeito certo, quando se usa ela o texto tambem se torna obrigatorio para usar o botao
-    onClick?: () => void;  // com a interrogaçao ele nao vai pedir o onclick igual se tivesse sem.
+    onClick?: () => void;
     type?: 'button' | 'submit' | 'reset'
 }
 
