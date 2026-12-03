@@ -4,11 +4,9 @@
     justify-content: center;
     gap: 20px;
     padding: 24px 16px;
-    max-width: 1200px;
     margin: 0 auto;
 }
 .titulo{
-    max-width: 1200px;
     text-align: center;
     margin: 32px auto 12px;
     padding: 0 24px;
@@ -17,7 +15,6 @@
     font-size: 25px;
     color: #1f2937;
     margin-bottom: 6px;
-    letter-spacing: -0.5px;
 }
 .titulo small{
     font-size: 10px;
