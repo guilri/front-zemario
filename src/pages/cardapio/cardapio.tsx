@@ -9,7 +9,7 @@ import { useState, useEffect } from 'react'
 function Cardapio(){
 
     useEffect(() => {
-        getProdutos()     /* nao sei pra que serve, mas precisa dele pra pegar os produtos da api  */
+        getProdutos()
     }, [])
 
     const [produtos, setProdutos] = useState([])

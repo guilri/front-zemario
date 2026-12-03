@@ -1,7 +1,7 @@
 .card{
     background-color: rgb(221, 243, 224);
     width: 260px;
-    height: 340px;
+    min-height: 340px;
     margin: 16px auto;
     border-radius: 12px;
     padding: 16px;
@@ -9,9 +9,10 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 8px;
 }
 .card button{
-    height: 32px;
+    height: 36px;
     padding: 4px 12px;
     width: 100%;
     margin-top: 6px;
@@ -19,7 +20,7 @@
 }
 .card img{
     width: 100%;
-    height: 120px;
+    height: 135px;
     border-radius: 8px;
     object-fit: cover;
 }
@@ -31,11 +32,29 @@
     gap: 6px;
 }
 .card h1{
-    margin: 0;
+    margin: 4px 0 0;
     font-size: 20px;
 }
 .card h2{
     margin: 0;
+    font-size: 14px;
+    flex-grow: 1;
+}
+.card img{
+    width: 100%;
+    height: 135px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.card span{
+    font-weight: bold;
+    font-size: 15px;
+}
+.card .indisponivel{
+    text-align: center;
+    padding: 8px;
+    background-color: #00000014;
+    border-radius: 8px;
     font-size: 13px;
-
+    color: #555;
 }
